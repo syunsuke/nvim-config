@@ -16,7 +16,7 @@ return {
             local cmp = require 'cmp'
             cmp.setup({
 
-                snipet = {
+                snippet = {
                     expand = function(args)
                         --vim.fn["vsnip#anonymous"](args.body)
                         require('luasnip').lsp_expand(args.body)
