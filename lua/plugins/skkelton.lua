@@ -12,7 +12,6 @@ return {
 
         dependencies = {
             'vim-denops/denops.vim',
-            'nvim-lualine/lualine.nvim',
         },
 
         event = "InsertEnter",
@@ -38,51 +37,7 @@ return {
                 markerHenkanSelect = "[選択]",
             })
 
-            local function skkeleton_status()
-                -- skkeletonが有効であればモードを返す
-                if vim.fn['skkeleton#is_enabled']()  then
-                    local mode = vim.fn['skkeleton#mode']()
-
-                    if mode == 'hira' then
-                        return 'あ'
-                    elseif mode == 'kata' then
-                        return 'ア'
-                    elseif mode == 'zenkaku' then
-                        return 'Ａ'
-                    elseif mode == 'hankata' then
-                        return '半'
-                    end
-                else
-                    return 'en'
-                end
-            end
-
-            -- Lualineの設定にカスタムセクションを追加
-            require('lualine').setup {
-                sections = {
-                    lualine_a = {'mode',skkeleton_status},
-                    lualine_b = {'branch'},
-                    lualine_c = {'filename'},
-                    lualine_x = {'encoding', 'fileformat', 'filetype'},
-                    lualine_y = {'progress'},
-                    lualine_z = {'location'}
-                }
-            }
-
-
         end,
-    },
-
-    {
-        "delphinus/skkeleton_indicator.nvim",
-        event = "InsertEnter",
-        opts = {
-            fadeOutMs = 500,
-            eijiText = "en",
-            hiraText = 'あ',
-            kataText = 'ア',
-            zenkakuText = 'Ａ',
-        },
     },
 }
 
