@@ -7,7 +7,19 @@ return {
   keys = {
     {
       "<leader>cc",
-      "<cmd>CodeCompanionChat Toggle<cr>",
+      function()
+        local narrow = vim.o.columns < 120
+        require("codecompanion").toggle_chat({
+          window_opts = {
+            layout = narrow and "horizontal"
+              or "vertical",
+            position = narrow and "bottom"
+              or "left",
+            width = 0.5,
+            height = 0.5,
+          },
+        })
+      end,
       desc = "Toggle CodeCompanion chat",
     },
     {
@@ -20,7 +32,8 @@ return {
       "<leader>cs",
       "<cmd>CodeCompanionChat Add<cr>",
       mode = "v",
-      desc = "Add selection to CodeCompanion chat",
+      desc = "Add selection to "
+        .. "CodeCompanion chat",
     },
   },
   opts = {

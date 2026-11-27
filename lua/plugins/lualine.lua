@@ -23,6 +23,15 @@ local function skkeleton_status()
   return labels[mode] or ""
 end
 
+local codecompanion_requests = {}
+
+local function codecompanion_status()
+  if next(codecompanion_requests) then
+    return "CodeCompanion: 処理中"
+  end
+  return ""
+end
+
 local function file_path_parts()
   local name = vim.api.nvim_buf_get_name(0)
   if name == "" then
@@ -144,6 +153,38 @@ local function setup_git_diff_refresh()
       update_git_diff(bufnr)
     end,
   })
+
+  local codecompanion_group =
+    vim.api.nvim_create_augroup(
+    "LualineCodeCompanion",
+    { clear = true }
+  )
+
+  vim.api.nvim_create_autocmd("User", {
+    group = codecompanion_group,
+    pattern = {
+      "CodeCompanionRequestStarted",
+      "CodeCompanionRequestFinished",
+    },
+    callback = function(event)
+      local request_id =
+        (event.data or {}).id or "default"
+      if event.match:sub(-7) == "Started" then
+        codecompanion_requests[request_id] = true
+      else
+        codecompanion_requests[request_id] = nil
+      end
+
+      vim.schedule(function()
+        local ok, lualine = pcall(
+          require, "lualine"
+        )
+        if ok then
+          lualine.refresh()
+        end
+      end)
+    end,
+  })
 end
 
 local function directory_path()
@@ -207,6 +248,7 @@ return {
           },
         },
         lualine_x = {
+          codecompanion_status,
           "branch",
           {
             "diff",

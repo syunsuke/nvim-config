@@ -279,8 +279,9 @@ local function setup_dashboard_actions()
       local buf = vim.api.nvim_get_current_buf()
       vim.keymap.set("n", "e", function()
         require("neo-tree.command").execute({
-          action = "show",
+          action = "focus",
           source = "filesystem",
+          position = "float",
           dir = vim.fn.getcwd(),
         })
       end, { buffer = buf, desc = "Open Neo-tree" })
