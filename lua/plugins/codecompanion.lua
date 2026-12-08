@@ -37,6 +37,34 @@ return {
     },
   },
   opts = {
+    display = {
+      chat = {
+        title = {
+          position = "winbar",
+          text = {
+            winbar = function(metadata)
+              local project = vim.fs.basename(
+                vim.fn.getcwd()
+              ) or vim.fn.getcwd()
+              project = project:gsub("%%", "%%%%")
+
+              local adapter = metadata.adapter
+              local model = adapter.model
+              local name = adapter.name
+              if model then
+                name = name .. " · " .. model
+              end
+              return string.format(
+                "%%#CodeCompanionChatHeader# "
+                  .. "%s%%*%%=%%#Comment#%s ",
+                project,
+                name
+              )
+            end,
+          },
+        },
+      },
+    },
     adapters = {
       acp = {
         codex = function()
