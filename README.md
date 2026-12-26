@@ -2,6 +2,16 @@
 
 ![Image](https://github.com/user-attachments/assets/817633a7-bd37-4fb1-9a81-46266f50ce91)
 
+## 設定ファイル
+
+- `init.lua`: 各設定モジュールの読み込み
+- `lua/config/options.lua`: Neovim標準オプション
+- `lua/config/clipboard.lua`: WSLクリップボード連携
+- `lua/config/keymaps.lua`: 全体共通キーマップ
+- `lua/config/lazy.lua`: lazy.nvimの設定
+- `lua/config/pi.lua`: Piコード解説機能と専用キーマップ
+- `lua/plugins/`: プラグイン設定
+
 ## Neovimをはじめて設定する
 
 (はじめてじゃない場合は、下記の**リセット**も見て下さい。)
